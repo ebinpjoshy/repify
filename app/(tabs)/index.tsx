@@ -1,98 +1,150 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import { Ionicons } from "@expo/vector-icons";
+import { router } from "expo-router";
+import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+const COLORS = {
+  bg: "#020617",
+  card: "#020617",
+  text: "#F8FAFC",
+  muted: "#94A3B8",
+};
 
 export default function HomeScreen() {
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+    <ScrollView contentContainerStyle={styles.container}>
+      <Text style={styles.header}>Assignment Manager</Text>
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+      {/* Add Assignment */}
+      <Pressable
+        onPress={() => router.push("/(tabs)/add-assignment")}
+        style={({ pressed }) => [
+          styles.mainCard,
+          pressed && styles.cardPressed,
+        ]}
+      >
+        <View style={styles.cardRow}>
+          <View style={styles.rowLeft}>
+            <Ionicons
+              name="add-circle-outline"
+              size={22}
+              color={COLORS.text}
+            />
+            <Text style={styles.cardTitle}>Add Assignment</Text>
+          </View>
+          <Ionicons
+            name="chevron-forward"
+            size={20}
+            color={COLORS.muted}
+          />
+        </View>
+        <Text style={styles.cardSub}>
+          Create a new assignment and due date
+        </Text>
+      </Pressable>
+
+      {/* Update Assignment */}
+      <Pressable
+        onPress={() => router.push("/(tabs)/update-assignment")}
+        style={({ pressed }) => [
+          styles.mainCard,
+          pressed && styles.cardPressed,
+        ]}
+      >
+        <View style={styles.cardRow}>
+          <View style={styles.rowLeft}>
+            <Ionicons
+              name="checkbox-outline"
+              size={22}
+              color={COLORS.text}
+            />
+            <Text style={styles.cardTitle}>Update Assignment</Text>
+          </View>
+          <Ionicons
+            name="chevron-forward"
+            size={20}
+            color={COLORS.muted}
+          />
+        </View>
+        <Text style={styles.cardSub}>
+          Mark student submissions
+        </Text>
+      </Pressable>
+
+      {/* View Submission Status */}
+      <Pressable
+        onPress={() => router.push("/(tabs)/status")}
+        style={({ pressed }) => [
+          styles.mainCard,
+          pressed && styles.cardPressed,
+        ]}
+      >
+        <View style={styles.cardRow}>
+          <View style={styles.rowLeft}>
+            <Ionicons
+              name="bar-chart-outline"
+              size={22}
+              color={COLORS.text}
+            />
+            <Text style={styles.cardTitle}>View Submission Status</Text>
+          </View>
+          <Ionicons
+            name="chevron-forward"
+            size={20}
+            color={COLORS.muted}
+          />
+        </View>
+        <Text style={styles.cardSub}>
+          See submitted & pending students
+        </Text>
+      </Pressable>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
+  container: {
+    backgroundColor: COLORS.bg,
+    paddingHorizontal: 20,
+    paddingTop: 60,
+    paddingBottom: 30,
+    flexGrow: 1,
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+  rowLeft: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 10,
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  header: {
+    fontSize: 32,
+    color: COLORS.text,
+    fontWeight: "700",
+    marginBottom: 26,
+  },
+  mainCard: {
+    backgroundColor: COLORS.card,
+    borderRadius: 22,
+    padding: 22,
+    marginBottom: 20,
+    borderWidth: 1,
+    borderColor: "#1E293B",
+  },
+  cardPressed: {
+    transform: [{ scale: 0.96 }],
+    backgroundColor: "#020617",
+  },
+  cardRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+  },
+  cardTitle: {
+    fontSize: 19,
+    color: COLORS.text,
+    fontWeight: "600",
+  },
+  cardSub: {
+    color: COLORS.muted,
+    marginTop: 6,
+    fontSize: 13,
   },
 });
